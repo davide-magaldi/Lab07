@@ -14,12 +14,26 @@ class Controller:
         self._mese = 0
 
     def handle_umidita_media(self, e):
-        pass
-
-
+        if self._mese == 0:
+            self._view.create_alert("Selezionare un mese!")
+            return
+        res = self._model.getAvgUmidity(self._mese)
+        self._view.lst_result.controls.clear()
+        self._view.lst_result.controls.append(ft.Text("L' umidita' media nel mese selezionato è: "))
+        for r in res:
+            self._view.lst_result.controls.append(ft.Text(r))
+        self._view.update_page()
 
     def handle_sequenza(self, e):
-        pass
+        if self._mese == 0:
+            self._view.create_alert("Selezionare un mese!")
+            return
+        cost, res = self._model.getSequence(self._mese)
+        self._view.lst_result.controls.clear()
+        self._view.lst_result.controls.append(ft.Text(f"La sequenza ottima ha costo {cost} ed è: "))
+        for s in res:
+            self._view.lst_result.controls.append(ft.Text(s))
+        self._view.update_page()
 
     def read_mese(self, e):
         self._mese = int(e.control.value)
